@@ -125,11 +125,13 @@ def pub_title(p, href=None):
 def pub_links(p, cite=True):
     links = []
     if p['url']:
-        label = 'SSRN preprint' if 'ssrn' in p['url'] else 'arXiv preprint'
+        label = p.get('platform', 'SSRN' if 'ssrn' in p['url'] else 'arXiv') + ' preprint'
         links.append(external(p['url'], f'{label} {ARROW}', 'primary'))
     elif p.get('scholar_url'):
         links.append(external(p['scholar_url'], f'Google Scholar record {ARROW}', 'primary'))
-    if p['doi']:
+    if p.get('pdf_url'):
+        links.append(external(p['pdf_url'], f'PDF {ARROW}'))
+    if p['doi'] and p['url'] != 'https://doi.org/' + p['doi']:
         links.append(external('https://doi.org/' + p['doi'], f'DOI {ARROW}'))
     if p['code']:
         links.append(external(p['code'], f'{ICONS["github"]}Code {ARROW}'))
@@ -142,12 +144,14 @@ def archive_index():
     rows = []
     for n, p in enumerate((p for g in DATA['groups'] for p in PUBS if p['group'] == g['id']), 1):
         if p['url']:
-            where = 'SSRN ' + p['url'].split('=')[-1] if 'ssrn' in p['url'] else 'arXiv:' + p['url'].rsplit('/', 1)[-1]
+            where = p['record']
             link = external(p['url'], f'{e(where)} {ARROW}', 'archive-link')
+            if p.get('pdf_url'):
+                link += external(p['pdf_url'], f'PDF {ARROW}', 'archive-link')
         else:
             link = external(p['scholar_url'], f'Google Scholar record {ARROW}', 'archive-link') + '<span class="archive-pending">SSRN posting pending</span>'
         rows.append(f'<li><span class="archive-num">{n:02d}</span><a class="archive-title" href="#{p["id"]}">{e(p["title"])}</a><span class="archive-venue">{e(p["status"])}</span><span class="archive-links">{link}</span></li>')
-    return f'''<div class="card archive-index" id="archive"><div class="archive-head"><h2>Find every paper</h2><p>All {len(PUBS)} papers with their public records. Each link opens the paper on arXiv, SSRN, or Google Scholar.</p></div><ol class="archive-list">{''.join(rows)}</ol></div>'''
+    return f'''<div class="card archive-index" id="archive"><div class="archive-head"><h2>Find every paper</h2><p>All {len(PUBS)} papers with their public records. Each link opens the paper on arXiv, SSRN, or Research Square.</p></div><ol class="archive-list">{''.join(rows)}</ol></div>'''
 
 
 def citation_extra(pubs):
@@ -253,7 +257,7 @@ def publications():
             continue
         groups.append(f'''<section class="pub-group" aria-labelledby="group-{g['id']}"><div class="group-head"><div>{eyebrow(g['eyebrow'])}<h2 id="group-{g['id']}">{e(g['title'])}</h2></div><span class="group-count">{count} paper{'' if count == 1 else 's'}</span></div><div class="pub-stack">{''.join(cards)}</div></section>''')
     body = f'''<section class="band band-hero"><div class="wrap page-hero">{eyebrow('Publications', '01')}<h1>Publications &amp; preprints.</h1><p class="lead">{sum(p['group'] in ('first', 'accepted') for p in PUBS)} conference papers in 2026, {sum(p['group'] == 'first' for p in PUBS)} as lead author, with {DATA['scholar_metrics']['citations']} citations on Google Scholar (h-index {DATA['scholar_metrics']['h_index']}) as of {DATA['scholar_metrics']['as_of']}. Proceedings are forthcoming. My name is underlined in each author list.</p><div class="hero-buttons">{external(DATA['scholar'], ICONS['scholar'] + 'Google Scholar profile', 'btn btn-primary')}<a class="btn btn-soft" href="research.html">How the papers connect</a><a class="btn btn-soft" href="notes.html#code">Code &amp; benchmarks</a></div></div></section>
-<section class="band band-flush" aria-label="Papers"><div class="wrap">{archive_index()}{''.join(groups)}<p class="small-note">Last checked {DATA['updated']}. Proceedings publication is pending. arXiv and SSRN links point to public preprints; one conference paper is awaiting posting on SSRN.</p></div></section>'''
+<section class="band band-flush" aria-label="Papers"><div class="wrap">{archive_index()}{''.join(groups)}<p class="small-note">Last checked {DATA['updated']}. Proceedings publication is pending. Links point to public preprints on arXiv, SSRN, and Research Square.</p></div></section>'''
     page('publications.html', 'Publications', f'Publications and preprints by Jiani (Elva) He: {len(PUBS)} papers on demand forecasting, causal decision support, LLM deployment assurance, cloud capacity provisioning, and reverse logistics, with code and BibTeX.', body, 'publications', citation_extra(PUBS))
 
 
@@ -348,3 +352,4 @@ pages = ['', 'research.html', 'publications.html', 'notes.html', 'return-notes.h
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{f}</loc></url>' for f in pages) + '</urlset>\n')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 print(f'Built {len(pages)} pages, 404 page, sitemap, and robots.txt.')
+

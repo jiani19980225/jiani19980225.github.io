@@ -199,17 +199,19 @@
       "first_author": false,
       "status": "IEOM Irvine 2026",
       "venue": "3rd World Congress on Industrial Engineering and Operations Management · Irvine, California",
-      "record": "SSRN preprint submitted · posting pending",
-      "url": "",
-      "doi": "",
+      "record": "Research Square: rs-11614868/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-11614868/v1",
+      "doi": "10.21203/rs.3.rs-11614868/v1",
       "code": "",
       "summary": "A leakage-controlled, feedback-driven risk-accumulation framework that turns weak operational signals into late-delivery predictions, early warnings, and cost-sensitive risk prioritization.",
-      "bibtex": "",
+      "bibtex": "@misc{lyu2026weaksignals,\n  title={From Weak Signals to Supply Chain Reliability Risk: A Feedback-Driven Risk Accumulation Framework for Late-Delivery Prediction, Early Warning, and Risk Prioritization},\n  author={Lyu, Yan and Xu, Yihua and He, Jiani and Li, Jize and Qiang, Rubing and Hu, Yidan},\n  year={2026},\n  publisher={Research Square},\n  doi={10.21203/rs.3.rs-11614868/v1},\n  url={https://doi.org/10.21203/rs.3.rs-11614868/v1}\n}",
       "short": "Late-delivery risk prediction and early warning",
       "proceedings": "Proceedings forthcoming",
       "co_first": false,
       "equal": [],
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QoV_NDIAAAAJ&citation_for_view=QoV_NDIAAAAJ:UeHWp8X0CEIC"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QoV_NDIAAAAJ&citation_for_view=QoV_NDIAAAAJ:UeHWp8X0CEIC",
+      "platform": "Research Square",
+      "pdf_url": "https://assets-eu.researchsquare.com/files/rs-11614868/v1_covered_1bea0aae-759b-4a58-adb5-344be30b41dd.pdf?c=1793869747"
     },
     {
       "id": "forecasting",
@@ -634,3 +636,4 @@
     "as_of": "December 2026"
   }
 }
+

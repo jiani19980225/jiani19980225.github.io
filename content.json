@@ -208,7 +208,8 @@
       "short": "Late-delivery risk prediction and early warning",
       "proceedings": "Proceedings forthcoming",
       "co_first": false,
-      "equal": []
+      "equal": [],
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QoV_NDIAAAAJ&citation_for_view=QoV_NDIAAAAJ:UeHWp8X0CEIC"
     },
     {
       "id": "forecasting",
@@ -283,7 +284,7 @@
       "group": "accepted",
       "stream": "forecast",
       "first_author": false,
-      "status": "Accepted · AICCC 2026",
+      "status": "AICCC 2026",
       "venue": "AICCC 2026 · version of record forthcoming in the ACM Digital Library",
       "record": "arXiv:2611.26924",
       "url": "https://arxiv.org/abs/2611.26924",

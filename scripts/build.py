@@ -114,7 +114,7 @@ def badges(p):
 
 
 def pub_title(p, href=None):
-    href = href or p['url']
+    href = href or p['url'] or p.get('scholar_url', '')
     if not href:
         return e(p['title'])
     if href.startswith('http'):
@@ -127,6 +127,8 @@ def pub_links(p, cite=True):
     if p['url']:
         label = 'SSRN preprint' if 'ssrn' in p['url'] else 'arXiv preprint'
         links.append(external(p['url'], f'{label} {ARROW}', 'primary'))
+    elif p.get('scholar_url'):
+        links.append(external(p['scholar_url'], f'Google Scholar record {ARROW}', 'primary'))
     if p['doi']:
         links.append(external('https://doi.org/' + p['doi'], f'DOI {ARROW}'))
     if p['code']:
@@ -134,6 +136,18 @@ def pub_links(p, cite=True):
     if cite and p['bibtex']:
         links.append(f'<button class="cite-button" data-cite="{p["id"]}" aria-label="Cite {e(p["title"])}">Cite · BibTeX</button>')
     return f'<div class="pub-links">{"".join(links)}</div>' if links else ''
+
+
+def archive_index():
+    rows = []
+    for n, p in enumerate((p for g in DATA['groups'] for p in PUBS if p['group'] == g['id']), 1):
+        if p['url']:
+            where = 'SSRN ' + p['url'].split('=')[-1] if 'ssrn' in p['url'] else 'arXiv:' + p['url'].rsplit('/', 1)[-1]
+            link = external(p['url'], f'{e(where)} {ARROW}', 'archive-link')
+        else:
+            link = external(p['scholar_url'], f'Google Scholar record {ARROW}', 'archive-link') + '<span class="archive-pending">SSRN posting pending</span>'
+        rows.append(f'<li><span class="archive-num">{n:02d}</span><a class="archive-title" href="#{p["id"]}">{e(p["title"])}</a><span class="archive-venue">{e(p["status"])}</span><span class="archive-links">{link}</span></li>')
+    return f'''<div class="card archive-index" id="archive"><div class="archive-head"><h2>Find every paper</h2><p>All {len(PUBS)} papers with their public records. Each link opens the paper on arXiv, SSRN, or Google Scholar.</p></div><ol class="archive-list">{''.join(rows)}</ol></div>'''
 
 
 def citation_extra(pubs):
@@ -188,7 +202,7 @@ def home():
     body = f'''<section class="band band-hero" aria-labelledby="home-title"><div class="wrap hero"><div class="hero-copy"><p class="kicker"><span class="dot" aria-hidden="true"></span>Data scientist · Operations researcher · Seattle</p><h1 id="home-title">Jiani He <span class="alt">(Elva)</span></h1><p class="hero-mission">{mission}</p><p class="hero-sub">{e(DATA['positioning'])}</p>{profile_buttons()}</div><figure class="portrait">{portrait}</figure></div><div class="wrap"><ul class="credentials" aria-label="Education and experience">{creds}</ul></div></section>
 {stats_band()}
 <section class="band" aria-labelledby="work-title"><div class="wrap"><div class="section-head"><div>{eyebrow('What I work on', '01')}<h2 id="work-title">Three decisions I help get right.</h2></div>{arrow_link('research.html', 'Research')}</div><div class="directions">{directions}</div>{cet_strip}</div></section>
-<section class="band band-sky" aria-labelledby="signature-title"><div class="wrap"><div class="section-head"><div>{eyebrow('Signature work', '02')}<h2 id="signature-title">Lead-author papers.</h2></div>{arrow_link('publications.html', f'All {len(PUBS)} papers')}</div><div class="signatures">{signature}</div><aside class="reading-strip" aria-label="Read and reproduce the research"><div><p class="reading-label">Inside the research</p><h3>What can a return note tell us?</h3><p>A short explanation of condition, information, and inspection effort.</p></div><div class="reading-links">{arrow_link('return-notes.html', 'Read the research note')}{arrow_link('notes.html#code', 'Explore code &amp; benchmarks')}</div></aside></div></section>
+<section class="band band-sky" aria-labelledby="signature-title"><div class="wrap"><div class="section-head"><div>{eyebrow('Signature work', '02')}<h2 id="signature-title">Lead-author papers.</h2></div>{arrow_link('publications.html#archive', f'All {len(PUBS)} papers')}</div><div class="signatures">{signature}</div><aside class="reading-strip" aria-label="Read and reproduce the research"><div><p class="reading-label">Inside the research</p><h3>What can a return note tell us?</h3><p>A short explanation of condition, information, and inspection effort.</p></div><div class="reading-links">{arrow_link('return-notes.html', 'Read the research note')}{arrow_link('notes.html#code', 'Explore code &amp; benchmarks')}</div></aside></div></section>
 <section class="band band-champagne" aria-labelledby="beyond-title"><div class="wrap beyond"><div>{eyebrow('Beyond the work', '03')}<h2 id="beyond-title">The person behind the papers.</h2>{arrow_link('philosophy.html', 'Read my stories')}</div><ul class="beyond-list">{beyond}</ul></div></section>
 <section class="band" aria-labelledby="kit-title"><div class="wrap"><div class="card kit"><div class="kit-copy"><h2 id="kit-title">Short bio &amp; CV</h2><p>A brief professional introduction and a downloadable CV.</p></div><div class="kit-actions"><button class="btn btn-primary copy-bio" data-copy="#bio-text">{ICONS['copy']}Copy short bio</button><a class="btn btn-soft" href="assets/Jiani_He_CV.pdf" download>{ICONS['file']}CV (PDF)</a><p class="copy-status bio-status" role="status"></p></div><details class="kit-bio"><summary>Read the short bio</summary><p id="bio-text">{e(DATA['bio'])}</p></details></div></div></section>'''
     page('index.html', '', 'Jiani (Elva) He researches AI-assisted reverse logistics and resource recovery, with industry experience in data center supply chains. Explore research, publications, and the ideas behind the work.', body)
@@ -239,7 +253,7 @@ def publications():
             continue
         groups.append(f'''<section class="pub-group" aria-labelledby="group-{g['id']}"><div class="group-head"><div>{eyebrow(g['eyebrow'])}<h2 id="group-{g['id']}">{e(g['title'])}</h2></div><span class="group-count">{count} paper{'' if count == 1 else 's'}</span></div><div class="pub-stack">{''.join(cards)}</div></section>''')
     body = f'''<section class="band band-hero"><div class="wrap page-hero">{eyebrow('Publications', '01')}<h1>Publications &amp; preprints.</h1><p class="lead">{sum(p['group'] in ('first', 'accepted') for p in PUBS)} conference papers in 2026, {sum(p['group'] == 'first' for p in PUBS)} as lead author, with {DATA['scholar_metrics']['citations']} citations on Google Scholar (h-index {DATA['scholar_metrics']['h_index']}) as of {DATA['scholar_metrics']['as_of']}. Proceedings are forthcoming. My name is underlined in each author list.</p><div class="hero-buttons">{external(DATA['scholar'], ICONS['scholar'] + 'Google Scholar profile', 'btn btn-primary')}<a class="btn btn-soft" href="research.html">How the papers connect</a><a class="btn btn-soft" href="notes.html#code">Code &amp; benchmarks</a></div></div></section>
-<section class="band band-flush" aria-label="Papers"><div class="wrap">{''.join(groups)}<p class="small-note">Last checked {DATA['updated']}. Proceedings publication is pending. arXiv and SSRN links point to public preprints; one conference paper is awaiting posting on SSRN.</p></div></section>'''
+<section class="band band-flush" aria-label="Papers"><div class="wrap">{archive_index()}{''.join(groups)}<p class="small-note">Last checked {DATA['updated']}. Proceedings publication is pending. arXiv and SSRN links point to public preprints; one conference paper is awaiting posting on SSRN.</p></div></section>'''
     page('publications.html', 'Publications', f'Publications and preprints by Jiani (Elva) He: {len(PUBS)} papers on demand forecasting, causal decision support, LLM deployment assurance, cloud capacity provisioning, and reverse logistics, with code and BibTeX.', body, 'publications', citation_extra(PUBS))
 
 

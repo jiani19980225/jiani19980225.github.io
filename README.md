@@ -45,7 +45,7 @@ GitHub Pages serves the repository root from `main`. Pushing the generated files
 - Data center supply-chain context of the Accenture role: supplied by Jiani He.
 - Research-note examples are newly written hypothetical illustrations, not client records, benchmark observations, or model outputs. The SSADS explanation is based on the full paper and repository manifest. Pilot questions describe prospective evaluation rather than completed deployments.
 - Code summaries and reproduction links are checked against the public SSADS, DACRI, and forecast-stability repositories. Authorship links lead to the full collaborative publication records.
-- The IEOM late-delivery paper is confirmed by Jiani He; its SSRN preprint is pending.
+- The IEOM late-delivery paper is confirmed by Jiani He; its SSRN preprint is pending, so the site links to its Google Scholar record (`scholar_url`) until an archive link exists. The Publications page opens with a "Find every paper" index linking each paper's public record.
 - Conference details for shared papers (the IEOM late-delivery manuscript, ICOAI submission of the routing paper, ICECCME dates and location, AIBThings full name): co-author Yihua Xu's public website, last verified 2026-10-26.
 
 The conferences have concluded; proceedings publication is pending, and the site does not claim final publication. Citation metrics are a dated snapshot of Google Scholar (`scholar_metrics` in `content.json`); update the date when refreshing them. The site has no analytics, cookies, or backend; the theme preference is stored only in the visitor's browser.

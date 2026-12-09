@@ -209,6 +209,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--steel);outline-offs
 .rep-list span{display:block;margin-top:2px;font-size:13px;color:var(--steel-ink)}
 
 /* ---------- publications ---------- */
+.archive-index{margin-bottom:8px;padding:30px 34px}
+.archive-head h2{font-size:clamp(24px,2.4vw,30px)}
+.archive-head p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.archive-list{list-style:none;margin-top:16px;padding:0}
+.archive-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:6px 18px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.archive-num{font-family:var(--serif);font-size:17px;color:var(--steel)}
+.archive-title{font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.archive-title:hover{color:var(--steel-ink)}
+.archive-venue{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.archive-links{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.archive-link{font-size:13px;font-weight:600;color:var(--steel-ink);white-space:nowrap;border-bottom:1.5px solid var(--gold-line)}
+.archive-link:hover{border-color:var(--gold)}
+.archive-pending{font-size:11.5px;color:var(--muted)}
 .pub-group{margin-top:52px}
 .pub-group[hidden],.pub[hidden]{display:none}
 .group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
@@ -509,6 +522,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--steel);outline-offs
   .pub-index{flex-direction:row;align-items:baseline;gap:12px}
   .pub-num{font-size:26px}
   .group-head{display:block}
+  .archive-index{padding:22px}
+  .archive-list li{grid-template-columns:28px minmax(0,1fr)}
+  .archive-venue,.archive-links{grid-column:2}
+  .archive-links{align-items:flex-start}
   .group-count{display:block;margin-top:6px}
   .cv-doc{padding:28px 22px}
   .cv-head h2{font-size:32px}

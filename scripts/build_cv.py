@@ -93,7 +93,7 @@ for g in DATA['groups']:
 
 section('Service & mentoring')
 add('• Peer reviewer for 19 journal and conference manuscripts (20 reviews, including one revision round).', 'bullet')
-add('• Mentored five junior analysts across Accenture roles; led onboarding and team training, including AI-assisted analysis.', 'bullet')
+add('• Mentored six junior analysts across Accenture roles; led onboarding and team training, including AI-assisted analysis.', 'bullet')
 
 section('Skills')
 for s in DATA['skills']:

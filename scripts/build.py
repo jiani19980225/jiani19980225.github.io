@@ -263,7 +263,7 @@ def publications():
 
 def experience():
     service = [('19', 'Manuscripts peer-reviewed', 'Journal and conference submissions: 20 reviews, including one revision round, across operations, analytics, and applied AI.'),
-               ('5', 'Junior analysts mentored', 'SQL, business problem solving, and client communication across both Accenture roles.')]
+               ('6', 'Junior analysts mentored', 'SQL, business problem solving, and client communication across both Accenture roles.')]
     service_html = ''.join(f'<article class="card service-card"><span class="stat-value">{v}</span><h3>{t}</h3><p>{d}</p></article>' for v, t, d in service)
     body = f'''<section class="band band-hero"><div class="wrap page-hero">{eyebrow('Experience & education', '01')}<h1>{e(DATA['experience_hero']['title'])}</h1><p class="lead">{e(DATA['experience_hero']['lead'])}</p></div></section>
 <section class="band" aria-labelledby="practice-title"><div class="wrap"><div class="section-head"><div>{eyebrow('Professional experience', '02')}<h2 id="practice-title">Experience.</h2></div>{arrow_link('cv.html', 'Full CV')}</div>{experience_items()}</div></section>
@@ -317,7 +317,7 @@ def cv():
 <section class="cv-section"><h2>Professional experience</h2>{xp}</section>
 <section class="cv-section"><h2>Education</h2>{edu}</section>
 <section class="cv-section"><h2>Research &amp; publications</h2><p>Google Scholar: {DATA['scholar_metrics']['citations']} citations on Google Scholar (h-index {DATA['scholar_metrics']['h_index']}) as of {DATA['scholar_metrics']['as_of']}. Proceedings publication is pending for the papers below.</p>{pub_sections}</section>
-<section class="cv-section"><h2>Service &amp; mentoring</h2><ul><li>Peer reviewer for 19 journal and conference manuscripts (20 reviews, including one revision round).</li><li>Mentored five junior analysts across Accenture roles; led onboarding and team training, including AI-assisted analysis.</li></ul></section>
+<section class="cv-section"><h2>Service &amp; mentoring</h2><ul><li>Peer reviewer for 19 journal and conference manuscripts (20 reviews, including one revision round).</li><li>Mentored six junior analysts across Accenture roles; led onboarding and team training, including AI-assisted analysis.</li></ul></section>
 <section class="cv-section"><h2>Skills</h2>{skills}</section>
 </article><p class="small-note">Updated {DATA['updated']}. For the latest papers, see my <a href="{e(DATA['scholar'])}">Google Scholar profile</a>.</p></div></section>'''
     page('cv.html', 'Curriculum Vitae', 'Curriculum vitae of Jiani (Elva) He: professional experience, education, publications, service, and skills. Download the PDF or print this page.', body, 'cv')

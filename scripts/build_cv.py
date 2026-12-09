@@ -92,7 +92,7 @@ for g in DATA['groups']:
                                              f'<font color="{GOLD}"><b>{escape(p["status"] + ("; " + p["proceedings"].lower() if p["proceedings"] else ""))}</b></font>', S['pub'])]))
 
 section('Service & mentoring')
-add('• Peer reviewer for 10+ journal manuscripts.', 'bullet')
+add('• Peer reviewer for 19 journal manuscripts (20 reviews, including one revision round).', 'bullet')
 add('• Mentored five junior analysts across Accenture roles; led onboarding and team training, including AI-assisted analysis.', 'bullet')
 
 section('Skills')

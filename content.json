@@ -9,10 +9,10 @@
   "linkedin": "https://www.linkedin.com/in/jianihe",
   "github": "https://github.com/jiani19980225",
   "photo": "assets/headshot.jpg",
-  "updated": "October 2026",
+  "updated": "December 2026",
   "stats": [
     {
-      "value": "6",
+      "value": "7",
       "label": "Conference papers in 2026",
       "short": "conference papers in 2026"
     },
@@ -20,6 +20,11 @@
       "value": "2",
       "label": "As lead author (first or co-first)",
       "short": "as lead author"
+    },
+    {
+      "value": "42",
+      "label": "Google Scholar citations (h-index 5), December 2026",
+      "short": "Google Scholar citations"
     },
     {
       "value": "10+",
@@ -32,7 +37,7 @@
       "short": "years in data centers"
     }
   ],
-  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s six 2026 conference papers also span forecasting, planning value, early warning, and AI assurance. The conferences have concluded; proceedings are forthcoming. Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
+  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s seven 2026 conference papers also span forecasting, planning value, early warning, AI assurance, and cloud capacity provisioning, with proceedings forthcoming. As of December 2026, this work has 42 citations on Google Scholar (h-index 5). Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
   "streams": [
     {
       "id": "recover",
@@ -103,7 +108,7 @@
       "stream": "recover",
       "first_author": true,
       "status": "AIBThings 2026",
-      "venue": "4th International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings 2026)",
+      "venue": "IEEE 4th International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings 2026)",
       "record": "arXiv:2609.02116",
       "url": "https://arxiv.org/abs/2609.02116",
       "doi": "10.48550/arXiv.2609.02116",
@@ -125,7 +130,7 @@
         "Yihua Xu",
         "Jize Li",
         "Yan Lyu",
-        "Lashimi Muraleedharan Nair"
+        "Lakshmi Muraleedharan Nair"
       ],
       "year": 2026,
       "group": "first",
@@ -138,7 +143,7 @@
       "doi": "10.48550/arXiv.2608.11154",
       "code": "https://github.com/jiani19980225/dacri-criticalscm-bench",
       "summary": "Ranks supply-chain interventions by recoverable net value, using a controlled synthetic benchmark with causal ground truth and explicit intervention costs, delays, and uncertainty. Identifies when adaptive ranking pays off and when simpler structural policies remain preferable.",
-      "bibtex": "@misc{huang2026dacri,\n  title={DACRI: Decision-Aware Causal Intervention Ranking for Critical Supply Chains},\n  author={Huang, Shiqi and He, Jiani and Shang, Dingyan and Xu, Yihua and Li, Jize and Lyu, Yan and Nair, Lashimi Muraleedharan},\n  year={2026},\n  eprint={2608.11154},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2608.11154},\n  url={https://arxiv.org/abs/2608.11154}\n}",
+      "bibtex": "@misc{huang2026dacri,\n  title={DACRI: Decision-Aware Causal Intervention Ranking for Critical Supply Chains},\n  author={Huang, Shiqi and He, Jiani and Shang, Dingyan and Xu, Yihua and Li, Jize and Lyu, Yan and Nair, Lakshmi Muraleedharan},\n  year={2026},\n  eprint={2608.11154},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2608.11154},\n  url={https://arxiv.org/abs/2608.11154}\n}",
       "short": "DACRI: decision-aware causal intervention ranking (co-first author)",
       "proceedings": "Proceedings forthcoming",
       "co_first": true,
@@ -169,7 +174,7 @@
       "record": "arXiv:2610.27305",
       "url": "https://arxiv.org/abs/2610.27305",
       "doi": "10.48550/arXiv.2610.27305",
-      "code": "",
+      "code": "https://github.com/yvonnexu442/planning-capability-evidence-standard",
       "summary": "An observable evidence standard for deciding whether an added planning capability changes executed plans and improves operational outcomes, evaluated through forecast-to-plan replay on retail datasets.",
       "bibtex": "@misc{xu2026planning,\n  title={When Does an Added Planning Capability Create Operational Value? An Observable Evidence Standard},\n  author={Xu, Yihua and Lyu, Yan and Li, Jize and He, Jiani and Lin, You and Hu, Yidan and Qiang, Rubing},\n  year={2026},\n  eprint={2610.27305},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2610.27305},\n  url={https://arxiv.org/abs/2610.27305}\n}",
       "short": "Observable evidence standard for planning capabilities",
@@ -261,6 +266,38 @@
       "proceedings": "Proceedings forthcoming",
       "co_first": false,
       "equal": []
+    },
+    {
+      "id": "cloud-sla",
+      "title": "Joint SLA Admission and Risk Allocation for Cloud Resource Provisioning",
+      "authors": [
+        "Yihua Xu",
+        "Jize Li",
+        "Yan Lyu",
+        "Jiani He",
+        "You Lin",
+        "Shangjing Tang",
+        "Dishu Yang"
+      ],
+      "year": 2026,
+      "group": "accepted",
+      "stream": "forecast",
+      "first_author": false,
+      "status": "Accepted · AICCC 2026",
+      "venue": "AICCC 2026 · version of record forthcoming in the ACM Digital Library",
+      "record": "arXiv:2611.26924",
+      "url": "https://arxiv.org/abs/2611.26924",
+      "doi": "10.48550/arXiv.2611.26924",
+      "code": "",
+      "summary": "A controller for cloud capacity under a joint CPU-and-memory service-level agreement: it decides how to split the allowed shortage risk between resources using short, time-correlated forecast-error histories, and falls back to a calibrated policy when the history cannot support a split.",
+      "bibtex": "@misc{xu2026sla,\n  title={Joint SLA Admission and Risk Allocation for Cloud Resource Provisioning},\n  author={Xu, Yihua and Li, Jize and Lyu, Yan and He, Jiani and Lin, You and Tang, Shangjing and Yang, Dishu},\n  year={2026},\n  eprint={2611.26924},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2611.26924},\n  url={https://arxiv.org/abs/2611.26924}\n}",
+      "short": "Joint SLA admission and risk allocation for cloud capacity",
+      "proceedings": "Proceedings forthcoming",
+      "co_first": false,
+      "equal": [
+        "Yihua Xu",
+        "Jize Li"
+      ]
     }
   ],
   "experience": [
@@ -588,5 +625,11 @@
       "guide": "https://github.com/jizeli-hub/accuracy-preserving-stability-forecasting/blob/main/REPRODUCIBILITY.md",
       "boundary": "Stability here concerns adjacent points within a forecast series, rather than revisions across successive forecast runs."
     }
-  ]
+  ],
+  "scholar_metrics": {
+    "citations": 42,
+    "h_index": 5,
+    "i10_index": 1,
+    "as_of": "December 2026"
+  }
 }

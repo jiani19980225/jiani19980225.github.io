@@ -75,7 +75,8 @@ for x in DATA['education']:
                                Paragraph(escape(x['detail']), S['body']), Spacer(1, 4)]))
 
 section('Research & publications')
-add('The conferences listed below have concluded; proceedings publication is pending.')
+m = DATA['scholar_metrics']
+add(f"Google Scholar: {m['citations']} citations (h-index {m['h_index']}) as of {m['as_of']}. Proceedings publication is pending for the papers below.")
 n = 0
 for g in DATA['groups']:
     if not any(p['group'] == g['id'] for p in DATA['publications']):

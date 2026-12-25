@@ -12,9 +12,9 @@
   "updated": "December 2026",
   "stats": [
     {
-      "value": "7",
-      "label": "Conference papers in 2026",
-      "short": "conference papers in 2026"
+      "value": "8",
+      "label": "Conference and workshop papers in 2026",
+      "short": "conference and workshop papers in 2026"
     },
     {
       "value": "2",
@@ -37,7 +37,7 @@
       "short": "years in data centers"
     }
   ],
-  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s seven 2026 conference papers also span forecasting, planning value, early warning, AI assurance, and cloud capacity provisioning, with proceedings forthcoming. As of December 2026, this work has 42 citations on Google Scholar (h-index 5). Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
+  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s nine 2026 papers, eight of them accepted at conferences and workshops, also span forecasting, planning value, early warning, AI assurance, cloud capacity provisioning, and inventory planning, with proceedings forthcoming. As of December 2026, this work has 42 citations on Google Scholar (h-index 5). Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
   "streams": [
     {
       "id": "recover",
@@ -300,6 +300,67 @@
       "equal": [
         "Yihua Xu",
         "Jize Li"
+      ]
+    },
+    {
+      "id": "cold-start",
+      "title": "Initial Inventory Decisions Without Demand History: An Empirical Study of Cross-Product Transfer",
+      "authors": [
+        "Yihua Xu",
+        "Yan Lyu",
+        "Jiani He",
+        "Ishita Chirag Talati",
+        "You Lin",
+        "Shangjing Tang"
+      ],
+      "year": 2026,
+      "group": "accepted",
+      "stream": "forecast",
+      "first_author": false,
+      "status": "IEEE BigData 2026 Workshop",
+      "venue": "AI-DARLD Workshop, 2026 IEEE International Conference on Big Data (BigData)",
+      "record": "arXiv:2612.25843",
+      "url": "https://arxiv.org/abs/2612.25843",
+      "doi": "10.48550/arXiv.2612.25843",
+      "code": "https://github.com/yvonnexu442/cold-start-inventory-transfer",
+      "summary": "Compares global prediction from product metadata, complete transfer of demand distributions from similar products, and learned transfer for setting the first order of a product with no demand history, with every strategy feeding the same constrained inventory decision layer.",
+      "bibtex": "@misc{xu2026coldstart,\n  title={Initial Inventory Decisions Without Demand History: An Empirical Study of Cross-Product Transfer},\n  author={Xu, Yihua and Lyu, Yan and He, Jiani and Talati, Ishita Chirag and Lin, You and Tang, Shangjing},\n  year={2026},\n  eprint={2612.25843},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2612.25843},\n  url={https://arxiv.org/abs/2612.25843}\n}",
+      "short": "Initial inventory decisions for new products",
+      "proceedings": "Proceedings forthcoming",
+      "co_first": false,
+      "equal": []
+    },
+    {
+      "id": "conformal-inventory",
+      "title": "Avoiding Repeated Optimization in Conformal Inventory Planning",
+      "authors": [
+        "Jize Li",
+        "Yihua Xu",
+        "Jiani He",
+        "Yan Lyu",
+        "You Lin",
+        "Shangjing Tang",
+        "Yidan Hu",
+        "Rubing Qiang"
+      ],
+      "year": 2026,
+      "group": "review",
+      "stream": "forecast",
+      "first_author": false,
+      "status": "arXiv preprint",
+      "venue": "Independent author-prepared version of ICORES 2027 paper 133",
+      "record": "arXiv:2612.25839",
+      "url": "https://arxiv.org/abs/2612.25839",
+      "doi": "10.48550/arXiv.2612.25839",
+      "code": "",
+      "summary": "Shows when the repeated optimization behind choosing an asymmetric conformal interval for inventory planning can be reused without changing the selection, and introduces two reuse strategies, Endpoint and Rank-first, evaluated in M5 demand replays.",
+      "bibtex": "@misc{li2026conformal,\n  title={Avoiding Repeated Optimization in Conformal Inventory Planning},\n  author={Li, Jize and Xu, Yihua and He, Jiani and Lyu, Yan and Lin, You and Tang, Shangjing and Hu, Yidan and Qiang, Rubing},\n  year={2026},\n  eprint={2612.25839},\n  archivePrefix={arXiv},\n  doi={10.48550/arXiv.2612.25839},\n  url={https://arxiv.org/abs/2612.25839}\n}",
+      "short": "Reusing optimization in conformal inventory planning",
+      "proceedings": "",
+      "co_first": false,
+      "equal": [
+        "Jize Li",
+        "Yihua Xu"
       ]
     }
   ],

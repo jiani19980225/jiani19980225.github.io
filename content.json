@@ -22,7 +22,7 @@
       "short": "as lead author"
     },
     {
-      "value": "42",
+      "value": "68",
       "label": "Google Scholar citations (h-index 5), December 2026",
       "short": "Google Scholar citations"
     },
@@ -37,7 +37,7 @@
       "short": "years in data centers"
     }
   ],
-  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s nine 2026 papers, eight of them accepted at conferences and workshops, also span forecasting, planning value, early warning, AI assurance, cloud capacity provisioning, and inventory planning, with proceedings forthcoming. As of December 2026, this work has 42 citations on Google Scholar (h-index 5). Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
+  "bio": "Jiani (Elva) He is a data scientist and independent researcher focused on AI-assisted reverse logistics: using information about returned assets to support inspection, recovery, and disposition decisions. A Data Science Consultant at Accenture, Jiani works on planning analytics for a technology client’s data center supply chains. Jiani proposed the core research idea and methodological framework for SSADS, a first-author paper at AIBThings 2026, and is a co-first author of DACRI at ICECCME 2026. Jiani’s nine 2026 papers, eight of them accepted at conferences and workshops, also span forecasting, planning value, early warning, AI assurance, cloud capacity provisioning, and inventory planning, with proceedings forthcoming. As of December 2026, this work has 68 citations on Google Scholar (h-index 5). Jiani holds an MS in Business Analytics from MIT and a BS in Industrial Engineering from Purdue.",
   "streams": [
     {
       "id": "recover",
@@ -691,9 +691,9 @@
     }
   ],
   "scholar_metrics": {
-    "citations": 42,
+    "citations": 68,
     "h_index": 5,
-    "i10_index": 1,
+    "i10_index": 3,
     "as_of": "December 2026"
   }
 }
